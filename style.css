@@ -1,0 +1,77 @@
+@font-face {
+  font-family: "Pixeloid";
+  src: local("Pixeloid Sans"), local("Press Start 2P"), local("VT323");
+}
+
+:root {
+  --ink: #0b0b16;
+  --frame: #1b1f3a;
+  --panel: #111428;
+  --accent: #e9c46a;
+  --accent-2: #2a9d8f;
+  --text: #e8f0ff;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  display: grid;
+  place-items: center;
+  background:
+    radial-gradient(1200px 600px at 20% 10%, #2d274c 0%, transparent 60%),
+    radial-gradient(1000px 500px at 80% 90%, #1a2b3f 0%, transparent 55%),
+    linear-gradient(180deg, #0a0d1c 0%, #0b0b16 100%);
+  color: var(--text);
+  font-family: "Pixeloid", "VT323", monospace;
+  letter-spacing: 0.5px;
+}
+
+#frame {
+  display: grid;
+  gap: 12px;
+  padding: 16px;
+  background: linear-gradient(145deg, #1e2342, #121528);
+  border: 3px solid #39406d;
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.5);
+}
+
+#game {
+  width: 960px;
+  height: 540px;
+  image-rendering: pixelated;
+  background: #0b0b16;
+  border: 3px solid #3b426b;
+}
+
+#hud {
+  display: grid;
+  gap: 6px;
+  padding: 10px 12px;
+  background: var(--panel);
+  border: 2px solid #2b3158;
+}
+
+.title {
+  font-size: 20px;
+  color: var(--accent);
+}
+
+.line {
+  font-size: 14px;
+  color: #c7d2ff;
+}
+
+#hint {
+  color: var(--accent-2);
+}
+
+@media (max-width: 740px) {
+  #game {
+    width: 92vw;
+    height: calc(92vw * 0.5625);
+  }
+}
